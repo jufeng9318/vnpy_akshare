@@ -70,6 +70,40 @@ pip install .
 
 然后重启VeighNa Trader即可。
 
+### 在Jupyter Notebook中使用
+
+安装后可以直接在Notebook中调用数据服务:
+
+```python
+from datetime import datetime
+
+from vnpy.trader.datafeed import get_datafeed
+from vnpy.trader.constant import Exchange, Interval
+from vnpy.trader.object import HistoryRequest
+
+datafeed = get_datafeed()
+datafeed.init()
+
+req = HistoryRequest(
+    symbol="600519",
+    exchange=Exchange.SSE,
+    start=datetime(2024, 1, 1),
+    end=datetime(2024, 6, 30),
+    interval=Interval.DAILY,
+)
+
+bars = datafeed.query_bar_history(req)
+```
+
+### 数据支持情况
+
+|品种|日线|分钟线|说明|
+|----|----|----|----|
+|股票(SSE/SZSE/BSE)|支持|支持|新浪财经接口,分钟线约2000根|
+|期货(SHFE/DCE/CZCE/CFFEX/INE)|支持|支持|新浪财经接口,分钟线约1000根|
+
+注意: 合约过期后数据源不再保留历史数据,查询时需使用仍处于存续期的合约。
+
 
 # 单元测试
 
